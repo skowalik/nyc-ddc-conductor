@@ -1,0 +1,21 @@
+{
+  "name": "identify_project_risks",
+  "description": "Given a new project description, surface relevant historical PSCEs from the Golden library — 'inform risk before project start'.",
+  "version": 1,
+  "schemaVersion": 2,
+  "ownerEmail": "demo@nyc.gov",
+  "timeoutPolicy": "ALERT_ONLY",
+  "timeoutSeconds": 0,
+  "inputParameters": ["project_description", "phase"],
+  "tasks": [
+    {
+      "name": "lookup_golden_risks",
+      "taskReferenceName": "lookup_golden_risks",
+      "type": "SIMPLE",
+      "inputParameters": {
+        "project_description": "${workflow.input.project_description}",
+        "phase": "${workflow.input.phase}"
+      }
+    }
+  ]
+}

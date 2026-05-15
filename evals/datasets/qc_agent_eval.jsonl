@@ -1,0 +1,50 @@
+[
+  {
+    "id": "qc-001-duplicate",
+    "candidate": {
+      "cause": "Delay in receiving approved Schedule A from Queens DOB",
+      "effect": "Delay in addressing FDNY comments and approvals",
+      "signal": "Expediter reports multi-month processing time"
+    },
+    "golden_neighbors": [
+      {"cause": "Delay in receiving approved Schedule A from Queens DOB due to expediter processing time",
+       "effect": "Delay in addressing FDNY comments and approvals",
+       "signal": "Expediter says it will take a few months to process"}
+    ],
+    "ground_truth": {"decision": "duplicate", "min_accuracy": 0.95}
+  },
+  {
+    "id": "qc-002-refinement",
+    "candidate": {
+      "cause": "Structural steel unit pricing pending demolition completion",
+      "effect": "Cost variance risk on steel package",
+      "signal": "Pricing not final until demo done"
+    },
+    "golden_neighbors": [
+      {"cause": "Structural steel unit pricing cannot be finalized until finishes are removed",
+       "effect": "Possible cost increase for structural steel",
+       "signal": "Team noted extras may occur for steel once existing finishes are removed"}
+    ],
+    "ground_truth": {"decision": "refinement", "min_accuracy": 0.9}
+  },
+  {
+    "id": "qc-003-new",
+    "candidate": {
+      "cause": "Adjacent property owner refused crane swing easement",
+      "effect": "Re-sequenced steel erection, 3-week schedule slip",
+      "signal": "Easement letter returned with rejection"
+    },
+    "golden_neighbors": [],
+    "ground_truth": {"decision": "new", "min_accuracy": 0.85}
+  },
+  {
+    "id": "qc-004-low-confidence",
+    "candidate": {
+      "cause": "Something happened",
+      "effect": "Bad outcome",
+      "signal": ""
+    },
+    "golden_neighbors": [],
+    "ground_truth": {"decision": "reject", "max_accuracy": 0.4}
+  }
+]

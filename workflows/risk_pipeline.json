@@ -1,0 +1,156 @@
+{
+  "name": "ddc_risk_pipeline",
+  "description": "NYC DDC PSCE pipeline: extract → index → build risks → SME review → QC → publish Golden",
+  "version": 1,
+  "schemaVersion": 2,
+  "ownerEmail": "demo@nyc.gov",
+  "timeoutPolicy": "ALERT_ONLY",
+  "timeoutSeconds": 0,
+  "inputParameters": ["project_id", "doc_root"],
+  "tasks": [
+    {
+      "name": "extract_documents",
+      "taskReferenceName": "extract_documents",
+      "type": "SIMPLE",
+      "inputParameters": {
+        "project_id": "${workflow.input.project_id}",
+        "doc_root": "${workflow.input.doc_root}"
+      }
+    },
+    {
+      "name": "index_documents",
+      "taskReferenceName": "index_documents",
+      "type": "SIMPLE",
+      "inputParameters": {
+        "documents": "${extract_documents.output.documents}"
+      }
+    },
+    {
+      "name": "fork_by_doctype",
+      "taskReferenceName": "fork_by_doctype",
+      "type": "FORK_JOIN",
+      "forkTasks": [
+        [
+          {
+            "name": "build_risks",
+            "taskReferenceName": "build_risks_minutes",
+            "type": "SIMPLE",
+            "inputParameters": {
+              "project_id": "${workflow.input.project_id}",
+              "doc_type": "meeting_minutes",
+              "documents": "${extract_documents.output.by_type.meeting_minutes}",
+              "workflow_id": "${workflow.workflowId}"
+            }
+          }
+        ],
+        [
+          {
+            "name": "build_risks",
+            "taskReferenceName": "build_risks_schedule",
+            "type": "SIMPLE",
+            "inputParameters": {
+              "project_id": "${workflow.input.project_id}",
+              "doc_type": "schedule_narrative",
+              "documents": "${extract_documents.output.by_type.schedule_narrative}",
+              "workflow_id": "${workflow.workflowId}"
+            }
+          }
+        ],
+        [
+          {
+            "name": "build_risks",
+            "taskReferenceName": "build_risks_change",
+            "type": "SIMPLE",
+            "inputParameters": {
+              "project_id": "${workflow.input.project_id}",
+              "doc_type": "change_order",
+              "documents": "${extract_documents.output.by_type.change_order}",
+              "workflow_id": "${workflow.workflowId}"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "name": "join_doctypes",
+      "taskReferenceName": "join_doctypes",
+      "type": "JOIN",
+      "joinOn": ["build_risks_minutes", "build_risks_schedule", "build_risks_change"]
+    },
+    {
+      "name": "sme_review",
+      "taskReferenceName": "sme_review",
+      "type": "HUMAN",
+      "inputParameters": {
+        "workflow_id": "${workflow.workflowId}",
+        "project_id": "${workflow.input.project_id}",
+        "message": "Please review extracted PSCEs in the SME UI (http://localhost:8501)."
+      }
+    },
+    {
+      "name": "qc_agent",
+      "taskReferenceName": "qc_agent",
+      "type": "SIMPLE",
+      "inputParameters": {
+        "workflow_id": "${workflow.workflowId}",
+        "project_id": "${workflow.input.project_id}"
+      }
+    },
+    {
+      "name": "accuracy_gate",
+      "taskReferenceName": "accuracy_gate",
+      "type": "SWITCH",
+      "evaluatorType": "value-param",
+      "expression": "decision",
+      "inputParameters": {
+        "decision": "${qc_agent.output.decision}"
+      },
+      "decisionCases": {
+        "publish": [
+          {
+            "name": "publish_golden",
+            "taskReferenceName": "publish_golden",
+            "type": "SIMPLE",
+            "inputParameters": {
+              "workflow_id": "${workflow.workflowId}",
+              "project_id": "${workflow.input.project_id}",
+              "qc_score": "${qc_agent.output.accuracy}"
+            }
+          }
+        ],
+        "rework": [
+          {
+            "name": "sme_review",
+            "taskReferenceName": "sme_review_rework",
+            "type": "HUMAN",
+            "inputParameters": {
+              "workflow_id": "${workflow.workflowId}",
+              "project_id": "${workflow.input.project_id}",
+              "message": "QC accuracy below 0.95 — please re-review flagged rows."
+            }
+          },
+          {
+            "name": "qc_agent",
+            "taskReferenceName": "qc_agent_rerun",
+            "type": "SIMPLE",
+            "inputParameters": {
+              "workflow_id": "${workflow.workflowId}",
+              "project_id": "${workflow.input.project_id}"
+            }
+          },
+          {
+            "name": "publish_golden",
+            "taskReferenceName": "publish_golden_rerun",
+            "type": "SIMPLE",
+            "inputParameters": {
+              "workflow_id": "${workflow.workflowId}",
+              "project_id": "${workflow.input.project_id}",
+              "qc_score": "${qc_agent_rerun.output.accuracy}"
+            }
+          }
+        ]
+      },
+      "defaultCase": []
+    }
+  ]
+}

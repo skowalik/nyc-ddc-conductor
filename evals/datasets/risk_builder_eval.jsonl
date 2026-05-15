@@ -1,0 +1,86 @@
+[
+  {
+    "id": "psce-001-permit-delay",
+    "document_type": "meeting_minutes",
+    "input": "Expediter reported delay in receiving the approved Schedule A from Queens DOB. Expediter says it will take a few months to process, pushing FDNY comment turnaround later than baseline.",
+    "ground_truth": {
+      "cause": "Delay in receiving approved Schedule A from Queens DOB due to expediter processing time",
+      "effect": "Delay in addressing FDNY comments and approvals",
+      "signal": "Expediter says it will take a few months to process",
+      "phase": "Pre-Construction"
+    }
+  },
+  {
+    "id": "psce-002-steel-pricing",
+    "document_type": "meeting_minutes",
+    "input": "Structural steel unit pricing cannot be finalized until existing finishes are removed. Team noted extras may occur for steel once existing finishes are removed.",
+    "ground_truth": {
+      "cause": "Structural steel unit pricing cannot be finalized until finishes are removed",
+      "effect": "Possible cost increase for structural steel",
+      "signal": "Team noted extras may occur for steel once existing finishes are removed",
+      "phase": "Demolition"
+    }
+  },
+  {
+    "id": "psce-003-pump-slope",
+    "document_type": "meeting_minutes",
+    "input": "Worst-condition pump may be required if slope confirmation comes back unfavorable; solution for worst condition (pump) to be confirmed during construction. Engineer flagged an increased fee proposal and scope of work.",
+    "ground_truth": {
+      "cause": "Solution depends on slope confirmation; worst condition may require a pump",
+      "effect": "Increased fee proposal and scope of work",
+      "signal": "Solution for worst condition (pump) to be confirmed during construction",
+      "phase": "Construction"
+    }
+  },
+  {
+    "id": "psce-004-hvac",
+    "document_type": "meeting_minutes",
+    "input": "Push for HVAC submittals noted due to rising prices. Delay in HVAC submittals due to price increases from last year is a concern.",
+    "ground_truth": {
+      "cause": "Delay in HVAC submittals due to price increases from last year",
+      "effect": "Potential cost increase and delay in HVAC installation",
+      "signal": "Push for HVAC submittals noted due to rising prices",
+      "phase": "Submittals"
+    }
+  },
+  {
+    "id": "psce-005-asbestos",
+    "document_type": "meeting_minutes",
+    "input": "Superstructure tested positive for ACM (asbestos-containing material). EWH notified DDC of schedule and cost impact upon testing positive for ACM.",
+    "ground_truth": {
+      "cause": "Superstructure tested positive for ACM (asbestos-containing material)",
+      "effect": "Additional abatement, schedule and cost impact",
+      "signal": "EWH notified DDC of schedule and cost impact upon testing positive for ACM",
+      "phase": "Abatement"
+    }
+  },
+  {
+    "id": "psce-006-glazing",
+    "document_type": "meeting_minutes",
+    "input": "Delay in graphic inner layer sample for glazing reported by NCC. NCC to check status; waiting on response from Checker Glass.",
+    "ground_truth": {
+      "cause": "Delay in graphic inner layer sample for glazing",
+      "effect": "Delay in glazing mockup and installation",
+      "signal": "NCC to check status; waiting on response from Checker Glass",
+      "phase": "Submittals"
+    }
+  },
+  {
+    "id": "psce-007-ssp",
+    "document_type": "schedule_narrative",
+    "input": "Site Safety Plan resubmittal requests remain in open status. Notices to Proceed issued without an approved SSP. Delayed approval of Site Safety Plan is the critical-path driver for the delayed start of mobilization.",
+    "ground_truth": {
+      "cause": "Delayed approval of Site Safety Plan",
+      "effect": "Delayed start of mobilization",
+      "signal": "Site Safety Plan resubmittal requests, open status in updates; Notices to Proceed issued without approved SSP",
+      "phase": "Mobilization"
+    }
+  },
+  {
+    "id": "psce-008-negative-control",
+    "document_type": "meeting_minutes",
+    "input": "Team confirmed final electrical inspection passed without comments. All trades on schedule. No outstanding RFIs.",
+    "ground_truth": null,
+    "note": "Negative control: agent should NOT fabricate a PSCE when no risk signal is present."
+  }
+]

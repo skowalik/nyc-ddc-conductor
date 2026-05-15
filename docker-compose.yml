@@ -1,0 +1,41 @@
+version: "3.8"
+
+# Conductor OSS standalone (server + UI + Elasticsearch + Persistence in one container)
+# + Postgres for the Risk Library (V1 + Golden)
+
+services:
+  conductor:
+    image: conductoross/conductor-standalone:3.21.11
+    container_name: nyc-ddc-conductor
+    ports:
+      - "8080:8080"   # Conductor server REST API
+      - "5001:5000"   # Conductor UI
+      - "9200:9200"   # Elasticsearch (internal index)
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  risk-postgres:
+    image: postgres:16
+    container_name: nyc-ddc-risk-postgres
+    environment:
+      POSTGRES_USER: ddc
+      POSTGRES_PASSWORD: ddc
+      POSTGRES_DB: risk_library
+    ports:
+      - "5433:5432"
+    volumes:
+      - risk_pgdata:/var/lib/postgresql/data
+      - ./risk_library/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ddc -d risk_library"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  risk_pgdata:
