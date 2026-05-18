@@ -1,0 +1,17 @@
+{
+  "resourcesResourceGroups": "rg-",
+  "containerAppsEnvironments": "cae-",
+  "containerApps": "ca-",
+  "containerRegistry": "cr",
+  "keyVault": "kv-",
+  "logAnalyticsWorkspace": "log-",
+  "applicationInsights": "appi-",
+  "managedIdentityUserAssigned": "id-",
+  "databasesPostgresServer": "psql-",
+  "cognitiveServicesDocIntelligence": "di-",
+  "searchSearchServices": "srch-",
+  "openAiAccount": "aoai-",
+  "machineLearningWorkspace": "mlw-",
+  "storageAccount": "st",
+  "fileShare": "share-"
+}

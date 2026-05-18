@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+
+name: nyc-ddc-conductor
+metadata:
+  template: nyc-ddc-conductor@1.0.0
+
+services:
+  api:
+    project: ./api
+    language: python
+    host: containerapp
+    docker:
+      remoteBuild: true
+
+  workers:
+    project: .
+    language: python
+    host: containerapp
+    docker:
+      path: Dockerfile.workers
+      remoteBuild: true
+
+  web:
+    project: ./web
+    language: js
+    host: containerapp
+    docker:
+      remoteBuild: true
+
+hooks:
+  postprovision:
+    windows:
+      shell: pwsh
+      run: ./scripts/postprovision.ps1
+      continueOnError: false
+      interactive: true
+
+  postdeploy:
+    windows:
+      shell: pwsh
+      run: ./scripts/postdeploy.ps1
+      continueOnError: true
+      interactive: true

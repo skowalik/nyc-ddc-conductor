@@ -156,3 +156,26 @@ Mock services in this demo (real services in production):
 - In-memory vector index ↔ Azure AI Search
 - Local Postgres ↔ Azure Database for PostgreSQL
 - Streamlit ↔ React / Power BI Government UI
+
+---
+
+## Web UI (`/web`)
+
+Production-quality Next.js dashboard for SME review, Golden library browsing, and risk identification. See **[web/README.md](web/README.md)** for:
+
+- Full feature documentation
+- Development setup
+- Environment variables
+- API contract
+- Docker deployment
+
+**Quick start:**
+
+```powershell
+cd web
+npm install
+npm run dev
+# Visit http://localhost:3000
+```
+
+The UI runs in **mock mode by default** (no backend required) for development and demos.

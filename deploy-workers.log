@@ -1,0 +1,61 @@
+
+Deploying services (azd deploy)
+
+Deploying service api
+  (-) Skipped: Deploying service api
+Deploying service web
+  (-) Skipped: Deploying service web
+Deploying service workers
+Publishing service workers (Packing remote build context)
+Publishing service workers (Uploading remote build context)
+Deploying service workers (Updating container app revision)
+Deploying service workers (Fetching endpoints for container app service)
+  (Γ£ô) Done: Deploying service workers
+
+  Aspire Dashboard: https://aspire-dashboard.ext.happysmoke-480897ee.eastus.azurecontainerapps.io
+
+========================================================
+  NYC DDC Conductor demo deployed.
+========================================================
+
+WARNING: your version of azd is out of date, you have 1.23.2 and the latest version is 1.25.1
+
+To update to the latest version, run:
+winget upgrade Microsoft.Azd
+Web (UI):       https://ca-web-hwjihsuzwtr34.happysmoke-480897ee.eastus.azurecontainerapps.io
+WARNING: your version of azd is out of date, you have 1.23.2 and the latest version is 1.25.1
+
+To update to the latest version, run:
+winget upgrade Microsoft.Azd
+API:            https://ca-api-hwjihsuzwtr34.happysmoke-480897ee.eastus.azurecontainerapps.io
+WARNING: your version of azd is out of date, you have 1.23.2 and the latest version is 1.25.1
+
+To update to the latest version, run:
+winget upgrade Microsoft.Azd
+Conductor UI:   https://ca-conductor-hwjihsuzwtr34.happysmoke-480897ee.eastus.azurecontainerapps.io
+WARNING: your version of azd is out of date, you have 1.23.2 and the latest version is 1.25.1
+
+To update to the latest version, run:
+winget upgrade Microsoft.Azd
+Conductor API:  https://ca-conductor-hwjihsuzwtr34.happysmoke-480897ee.eastus.azurecontainerapps.io/api
+WARNING: your version of azd is out of date, you have 1.23.2 and the latest version is 1.25.1
+
+To update to the latest version, run:
+winget upgrade Microsoft.Azd
+Foundry proj:   mlw-proj-hwjihsuzwtr34
+
+Trigger a pipeline run via API:
+WARNING: your version of azd is out of date, you have 1.23.2 and the latest version is 1.25.1
+
+To update to the latest version, run:
+winget upgrade Microsoft.Azd
+  curl -X POST https://ca-api-hwjihsuzwtr34.happysmoke-480897ee.eastus.azurecontainerapps.io/api/v1/pipeline/trigger -H 'content-type: application/json' -d '{\ project_id\:\DDC-2026-DEMO-001\}'
+
+
+SUCCESS: Your application was deployed to Azure in 1 minute 27 seconds.
+You can view the resources created under the resource group rg-nyc-ddc-demo in Azure Portal:
+https://portal.azure.com/#@/resource/subscriptions/46621772-9828-4a79-8470-e23497cf409b/resourceGroups/rg-nyc-ddc-demo/overview
+WARNING: your version of azd is out of date, you have 1.23.2 and the latest version is 1.25.1
+
+To update to the latest version, run:
+winget upgrade Microsoft.Azd

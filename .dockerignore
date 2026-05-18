@@ -1,0 +1,22 @@
+# azd uses this when packing the workers context (project: .)
+web/
+.git/
+.azure/
+.next/
+node_modules/
+**/node_modules/
+**/.next/
+**/__pycache__/
+**/*.pyc
+**/.venv/
+**/venv/
+*.log
+provision.log
+postprov.log
+deploy*.log
+ui/
+evals/datasets/cache/
+data/raw/
+*.xlsx
+.vscode/
+.idea/

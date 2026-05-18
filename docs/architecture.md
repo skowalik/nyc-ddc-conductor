@@ -7,18 +7,26 @@ This demo mirrors the architecture the NYC DDC pilot team sketched (whiteboard, 
 ```
 Customer architecture                          Demo implementation
 ──────────────────────                          ───────────────────
-Network Drive                              ──►  data/  (txt files)
+Network Drive (15 TB)                      ──►  data/  (txt files) + Azure Files share
 Doc Intelligence                           ──►  workers/doc_intelligence_worker.py
-Azure AI Search (vector index)             ──►  workers/vector_index_worker.py (in-mem JSON)
-Azure SQL — Delay Logs                     ──►  (read inside risk_builder_agent stub)
-Azure SQL — Change Orders / MV             ──►  data/change_orders/*.txt
+Azure AI Search (vector index)             ──►  workers/vector_index_worker.py
+Azure SQL — Delay Logs                     ──►  Postgres table delay_logs
+Azure SQL — Change Orders                  ──►  Postgres table change_orders
+Azure SQL (MV = materialized view)         ──►  Postgres MV mv_forecast_summary
+                                                (same DB, refreshed after matching runs)
 Risk Building Agent                        ──►  workers/risk_builder_agent.py
 Risk Library V1 (Summary + Details)        ──►  Postgres table risk_library_v1
-SME UI                                     ──►  ui/streamlit_app.py — SME Review tab
+SME UI (ACA)                               ──►  web/ Next.js app — /sme-review route
 QC Agent                                   ──►  workers/qc_agent.py
 95% accuracy gate                          ──►  workflows/risk_pipeline.json → accuracy_gate SWITCH
 Risk Library (Golden)                      ──►  Postgres table risk_library_golden
-SME / consumer UI                          ──►  ui/streamlit_app.py — Golden + Identify tabs
+Matching Agent                             ──►  workers/matching_agent.py
+Forecasted Risk Library                    ──►  Postgres table forecasted_risks
+Risk Templates (for PMs)                   ──►  Postgres table risk_templates (JSONB, versioned)
+Consumer / PM UI (ACA)                     ──►  web/ Next.js app — /projects, /golden, /identify
+Conductor server                           ──►  ACA: conductoross/conductor-standalone
+API                                        ──►  ACA: api/ FastAPI
+Workers                                    ──►  ACA: workers/ Python pollers (scale on queue depth)
 ```
 
 ## Conductor workflow diagram

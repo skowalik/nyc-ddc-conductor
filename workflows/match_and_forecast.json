@@ -1,0 +1,29 @@
+{
+  "name": "ddc_match_and_forecast",
+  "description": "Match a new NYC DDC project against the Golden risk library and emit a Forecasted Risk Library + downloadable Risk Template for the PM.",
+  "version": 1,
+  "schemaVersion": 2,
+  "ownerEmail": "demo@nyc.gov",
+  "timeoutPolicy": "ALERT_ONLY",
+  "timeoutSeconds": 0,
+  "inputParameters": ["project_id", "top_n"],
+  "tasks": [
+    {
+      "name": "match_project",
+      "taskReferenceName": "match_project",
+      "type": "SIMPLE",
+      "inputParameters": {
+        "project_id": "${workflow.input.project_id}",
+        "top_n": "${workflow.input.top_n}"
+      }
+    },
+    {
+      "name": "generate_risk_template",
+      "taskReferenceName": "generate_risk_template",
+      "type": "SIMPLE",
+      "inputParameters": {
+        "project_id": "${workflow.input.project_id}"
+      }
+    }
+  ]
+}
